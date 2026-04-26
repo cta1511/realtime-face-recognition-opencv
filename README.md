@@ -4,9 +4,6 @@ Python project for realtime face recognition from a webcam using `face_recogniti
 
 The current sample recognizes Ronaldo and Messi from the reference images `GOAT.jpg` and `messi.jpg`.
 
-## Contributor
-
-- [cta1511](https://github.com/cta1511)
 
 ## Requirements
 
