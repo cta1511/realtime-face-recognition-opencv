@@ -7,7 +7,7 @@ video_capture = cv2.VideoCapture(0)
 
 # Load a sample picture and learn how to recognize it.
 ronaldo_image = face_recognition.load_image_file("GOAT.jpg")
-ronaldo_face_encoding = face_recognition.face_encodings(ronaldo_image)[0] #0 tuc la lay khuon mat dau tien trong anh
+ronaldo_face_encoding = face_recognition.face_encodings(ronaldo_image)[0] # 0 means taking the first face in the image
 
 # Load a third sample picture and learn how to recognize it.
 si_image = face_recognition.load_image_file("messi.jpg")
@@ -25,7 +25,7 @@ known_face_names = [
 ]
 
 # Initialize some variables
-face_locations = [] #luu cac gia trị toa do, dac trung khuon mat va ten
+face_locations = [] # store face coordinates, encodings, and names
 face_encodings = []
 face_names = []
 process_this_frame = True
@@ -36,7 +36,7 @@ while True:
 
     # If no frame is read, the webcam might not be accessible, so stop the program
     if not ret:
-        print("Không thể mở camera. Thoát chương trình.")
+        print("Cannot open the camera. Exiting the program.")
         break
 
     
@@ -44,7 +44,7 @@ while True:
     # Only process every other frame of video to save time
     if process_this_frame:
         # Resize frame of video to 1/4 size for faster face recognition processing
-        small_frame = cv2.resize(frame, (0, 0), fx=0.25, fy=0.25) #thu nhỏ ảnh còn 1/4 để xử lý nhanh hơn, 0,0 tức là để tỉ lệ theo fx và fy
+        small_frame = cv2.resize(frame, (0, 0), fx=0.25, fy=0.25) # resize to 1/4 for faster processing; (0, 0) keeps the scale from fx and fy
 
         # Convert the image from BGR color (which OpenCV uses) to RGB color (which face_recognition uses)
         rgb_small_frame = cv2.cvtColor(small_frame, cv2.COLOR_BGR2RGB)
